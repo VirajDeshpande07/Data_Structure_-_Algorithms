@@ -15,9 +15,10 @@ class BST:
         if root is None:
             return Node(data)
         if data < root.data:
-            self.left = self.insert(root.left,data)
+            root.left = self.insert(root.left,data)
         else:
-            self.right = self.insert(root.right,data)
+            root.right = self.insert(root.right,data)
+        return root
 # Q2. Inorder function (ascending order)
     def inorder(self,root):
         if root is not None:
@@ -28,9 +29,9 @@ class BST:
 # Reverse Inorder (descending order)
     def reverse(self,root):
         if root is not None:
-            self.reverse(self.right)
+            self.reverse(root.right)
             print(root.data,end=" ")
-            self.reverse(root.left,end=" ")
+            self.reverse(root.left)
 
 # Postorder function
     def postorder(self,root):
@@ -43,24 +44,24 @@ class BST:
     def preorder(self,root):
         print(root.data,end=" ")
         self.preorder(root.left)
-        self.preorder(self.right)
+        self.preorder(root.right)
 
 # 3.	Find the highest and lowest scores
     def highest(self,root):
         if root is None:
             return None
-        while root is not None:
+        while root.right is not None:
             root = root.right
 
-            return root.data
+        return root.data
 
     def lowest(self,root):
-        if root is None:
+        if root is not None:
             return None
-        while root is not None:
+        while root.left is not None:
             root = root.left
 
-            return root.data
+        return root.data
     #4.	Count the number of students scoring above 50.
     def count_above_50(self,root):
         if root is None:
@@ -84,4 +85,27 @@ class BST:
 b1 = BST()
 score = [45, 78, 32, 89, 56, 92, 67, 34, 85, 73, 61, 98]
 for i in score:
-    b1.root = b1.insert(b1.root)
+    b1.root = b1.insert(b1.root, i)
+
+print("original list: ", score)
+
+print("Display scores in ascending order: ")
+b1.inorder(b1.root)
+
+print("\n Descending order: ")
+b1.reverse(b1.root)
+
+print("\n find highest : ",b1.highest(b1.root))
+
+
+print("\n lowest: ",b1.lowest(b1.root))
+
+
+print("Student scoring above 50 : ")
+b1.count_above_50(b1.root)
+
+key = int(input("Enter key to search: "))
+if b1.search(b1.root,key):
+    print("key found")
+else:
+    print("not found")

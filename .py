@@ -61,4 +61,27 @@ class BST:
             root = root.left
 
             return root.data
-    
+    #4.	Count the number of students scoring above 50.
+    def count_above_50(self,root):
+        if root is None:
+            return 0
+        count = 0
+        if root.data > 50:
+            count = 1
+        return count + self.count_above_50(root.left) + self.count_above_50(root.right)
+    # Q5. Search for a particular score
+    def search(self,root,key):
+        if root is None:
+            return False
+        if root.data == key:
+            return True
+        if key < root.data:
+            return self.search(root.left,key)
+        else:
+            return self.search(root.right,key)
+
+#main program
+b1 = BST()
+score = [45, 78, 32, 89, 56, 92, 67, 34, 85, 73, 61, 98]
+for i in score:
+    b1.root = b1.insert(b1.root)

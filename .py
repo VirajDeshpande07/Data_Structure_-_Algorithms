@@ -44,3 +44,21 @@ class BST:
         print(root.data,end=" ")
         self.preorder(root.left)
         self.preorder(self.right)
+
+# 3.	Find the highest and lowest scores
+    def highest(self,root):
+        if root is None:
+            return None
+        while root is not None:
+            root = root.right
+
+            return root.data
+
+    def lowest(self,root):
+        if root is None:
+            return None
+        while root is not None:
+            root = root.left
+
+            return root.data
+    

@@ -10,3 +10,11 @@ class BST:
     def __init__(self):
         self.root = None
 
+# Q1. Insert a score
+    def insert(self,root,data):
+        if root is None:
+            return Node(data)
+        if data < root.data:
+            self.left = self.insert(root.left,data)
+        else:
+            self.right = self.insert(root.right,data)

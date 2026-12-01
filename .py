@@ -39,4 +39,8 @@ class BST:
             self.postorder(root.right)
             print(root.data,end=" ")
 
-            
+#preorder function
+    def preorder(self,root):
+        print(root.data,end=" ")
+        self.preorder(root.left)
+        self.preorder(self.right)

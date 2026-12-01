@@ -18,3 +18,18 @@ class BST:
             self.left = self.insert(root.left,data)
         else:
             self.right = self.insert(root.right,data)
+# Q2. Inorder function (ascending order)
+    def inorder(self,root):
+        if root is not None:
+            self.inorder(root.left)
+            print(root.data,end=" ")
+            self.inorder(root.right)
+
+# Reverse Inorder (descending order)
+    def reverse(self,root):
+        if root is not None:
+            self.reverse(self.right)
+            print(root.data,end=" ")
+            self.reverse(root.left,end=" ")
+
+# Postorder function

@@ -33,3 +33,10 @@ class BST:
             self.reverse(root.left,end=" ")
 
 # Postorder function
+    def postorder(self,root):
+        if root is not None:
+            self.postorder(root.left)
+            self.postorder(root.right)
+            print(root.data,end=" ")
+
+            

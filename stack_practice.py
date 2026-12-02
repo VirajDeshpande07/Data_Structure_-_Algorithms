@@ -16,4 +16,11 @@ class Stack:
             print("Booked ticket ids: ")
             for i in reversed(self.tickets):
                 print(i)
-
+        # 3. 3.	Cancel the most recently booked ticket.
+    def cancel(self):
+        if len(self.tickets) == 0:
+            print("No tickets avaiable for cancellation")
+        else:
+            cancelled = self.tickets.pop()
+            print("Cancelled ticket ids: ",cancelled)
+            

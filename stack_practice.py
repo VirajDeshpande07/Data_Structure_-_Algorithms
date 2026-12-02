@@ -9,4 +9,11 @@ class Stack:
         print("Tickets booked successfully")
 
         #2.	Display all booked ticket IDs.
+    def display(self):
+        if len(self.tickets) == 0:
+            print("No tickets booked")
+        else:
+            print("Booked ticket ids: ")
+            for i in reversed(self.tickets):
+                print(i)
 
